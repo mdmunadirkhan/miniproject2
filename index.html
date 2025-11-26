@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Course Explorer</h1>
+    </header>
+
+    <section class="controls-section">
+        <h2>Load Courses (JSON)</h2>
+        <div class="file-loader">
+            <input type="file" id="json-file-input" accept=".json">
+            <p id="error-message" class="error-text"></p>
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="controls-section" id="sort-filter-section" style="display: none;">
+        <h2>Sort and Filter</h2>
+        <div class="filter-controls">
+            <label for="filter-department">Department:</label>
+            <select id="filter-department" class="filter-dropdown"></select>
+
+            <label for="filter-level">Level:</label>
+            <select id="filter-level" class="filter-dropdown"></select>
+            
+            <label for="filter-credits">Credits:</label>
+            <select id="filter-credits" class="filter-dropdown"></select>
+            
+            <label for="filter-instructor">Instructor:</label>
+            <select id="filter-instructor" class="filter-dropdown"></select>
+
+            <label for="sort-by">Sort By:</label>
+            <select id="sort-by">
+                <option value="None">None</option>
+                <option value="id-asc">ID (A-Z)</option>
+                <option value="id-desc">ID (Z-A)</option>
+                <option value="title-asc">Title (A-Z)</option>
+                <option value="title-desc">Title (Z-A)</option>
+                <option value="semester-asc">Semester (Earliest first)</option>
+                <option value="semester-desc">Semester (Latest first)</option>
+            </select>
+        </div>
+    </section>
+
+    <hr>
+
+    <main class="course-container">
+        <div id="course-list" class="course-list-panel">
+            </div>
+
+        <div id="course-details" class="course-details-panel">
+            <p>Select a course from the list to view details.</p>
+        </div>
+    </main>
+    
+    <script src="script.js"></script>
+</body>
+</html>
